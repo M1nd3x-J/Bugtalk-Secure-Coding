@@ -1,0 +1,23 @@
+# Server
+server/bugtalk.db
+server/uploads/*
+!server/uploads/sample_*.png
+venv/
+__pycache__/
+.env
+
+# Android
+.idea/
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+*.iml
+*.apk
+*.aab
+
+# Backups
+*.securebak
+*.v01bak
+*.pre*bak

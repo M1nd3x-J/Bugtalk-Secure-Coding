@@ -1,0 +1,188 @@
+<resources>
+    <string name="app_name">BugTalk</string>
+    <string name="welcome">버그톡에 오신 것을 환영합니다</string>
+    <string name="welcome_user">%1$s님, 환영합니다</string>
+    <string name="app_name_ko">버그톡</string>
+    <string name="app_slogan">개발자들의 이야기 공간</string>
+
+    <string name="label_username">아이디</string>
+    <string name="label_password">비밀번호</string>
+    <string name="label_password_confirm">비밀번호 확인</string>
+    <string name="label_nickname">닉네임</string>
+    <string name="label_email">이메일 (선택)</string>
+
+    <string name="hint_username">아이디를 입력하세요</string>
+    <string name="hint_password">비밀번호를 입력하세요</string>
+    <string name="hint_signup_username">영문, 숫자 4~20자</string>
+    <string name="hint_signup_password">8자 이상</string>
+    <string name="hint_password_confirm">비밀번호를 한 번 더 입력하세요</string>
+    <string name="hint_nickname">게시판에 표시될 이름</string>
+    <string name="hint_email">name@example.com</string>
+
+    <string name="auto_login">자동 로그인</string>
+    <string name="btn_login">로그인</string>
+    <string name="btn_signup">가입하기</string>
+    <string name="signup_question">아직 회원이 아니신가요?</string>
+    <string name="signup_link">회원가입</string>
+    <string name="title_signup">회원가입</string>
+    <string name="back">뒤로 가기</string>
+    <string name="logout">로그아웃</string>
+    <string name="version">v1.0.0</string>
+
+    <string name="msg_empty_login">아이디와 비밀번호를 입력하세요</string>
+    <string name="msg_empty_signup">아이디, 비밀번호, 닉네임을 입력하세요</string>
+    <string name="msg_password_short">비밀번호는 8자 이상이어야 해요</string>
+    <string name="msg_password_mismatch">비밀번호가 서로 달라요</string>
+
+    <string name="board_free">자유게시판</string>
+    <string name="hint_search">검색어 입력</string>
+    <string name="profile">내 정보</string>
+    <string name="write">글쓰기</string>
+    <string name="msg_no_posts">게시글이 없어요</string>
+    <string name="post_meta">%1$s · %2$s</string>
+    <string name="time_just_now">방금 전</string>
+    <string name="time_minutes">%d분 전</string>
+    <string name="time_hours">%d시간 전</string>
+
+    <string-array name="search_types">
+        <item>제목</item>
+        <item>내용</item>
+        <item>제목+내용</item>
+        <item>작성자</item>
+    </string-array>
+
+    <string name="more">더보기</string>
+    <string name="comment">댓글</string>
+    <string name="hint_comment">댓글을 입력하세요</string>
+    <string name="btn_comment">등록</string>
+    <string name="secret_post">비밀글입니다. 작성자와 운영자만 볼 수 있어요.</string>
+    <string name="detail_meta">· %1$s · 조회 %2$d</string>
+
+    <string name="close">닫기</string>
+    <string name="edit_post">글 수정</string>
+    <string name="btn_submit">등록</string>
+    <string name="label_title">제목</string>
+    <string name="label_content">내용</string>
+    <string name="hint_title">제목을 입력하세요</string>
+    <string name="hint_content">내용을 입력하세요</string>
+    <string name="attach_image">이미지 첨부</string>
+    <string name="secret_write">비밀글로 쓰기</string>
+    <string name="secret_help">작성자와 운영자만 볼 수 있어요</string>
+    <string name="msg_coming_soon">준비 중인 기능이에요</string>
+    <string name="msg_posted">등록되었어요</string>
+    <string name="msg_edited">수정되었어요</string>
+    <string name="msg_deleted">삭제되었어요</string>
+    <string name="menu_edit">수정</string>
+    <string name="menu_delete">삭제</string>
+    <string name="confirm_delete">이 글을 삭제할까요?</string>
+    <string name="cancel">취소</string>
+
+    <string name="my_info">내 정보</string>
+    <string name="label_points">보유 포인트</string>
+    <string name="point_unit">P</string>
+    <string name="btn_gift">포인트 선물하기</string>
+    <string name="label_my_email">이메일</string>
+    <string name="label_phone">연락처</string>
+    <string name="copy">복사</string>
+    <string name="point_history">포인트 내역</string>
+    <string name="msg_no_logs">아직 내역이 없어요</string>
+    <string name="change_password">비밀번호 변경</string>
+    <string name="msg_copied">연락처를 복사했어요</string>
+    <string name="log_sent">%1$s님에게 보냄</string>
+    <string name="log_received">%1$s님에게 받음</string>
+    <string name="amount_plus">+%1$s</string>
+    <string name="amount_minus">-%1$s</string>
+
+    <string name="gift_title">포인트 선물</string>
+    <string name="label_receiver">받는 회원 아이디</string>
+    <string name="label_amount">보낼 포인트</string>
+    <string name="label_memo">메시지 (선택)</string>
+    <string name="hint_memo">함께 보낼 메시지</string>
+    <string name="btn_send_gift">선물하기</string>
+    <string name="confirm_gift_title">포인트를 선물할까요?</string>
+    <string name="confirm_gift_msg">%1$s 님에게 %2$s P를 보내요.\n보낸 뒤에는 취소할 수 없어요.</string>
+    <string name="msg_gift_empty">받는 회원과 포인트를 입력하세요</string>
+    <string name="msg_gift_amount">1 포인트 이상 보낼 수 있어요</string>
+
+    <string name="recent_point_history">최근 포인트 내역</string>
+    <string name="view_all">전체 보기</string>
+
+    <!--  이미지 첨부, 프로필 사진 -->
+    <string name="change_image">이미지 변경</string>
+    <string name="remove_image">첨부 삭제</string>
+    <string name="msg_uploading">이미지를 올리는 중이에요</string>
+    <string name="msg_read_failed">이미지를 읽을 수 없어요</string>
+    <string name="profile_photo">프로필 사진</string>
+    <string name="pick_photo">앨범에서 선택</string>
+    <string name="reset_photo">기본 이미지로 변경</string>
+    <string name="msg_photo_changed">프로필 사진을 바꿨어요</string>
+
+    <string name="image_menu_title">첨부 이미지</string>
+    <string name="save_to_device">기기에 저장</string>
+    <string name="share">공유하기</string>
+    <string name="msg_saved">다운로드 폴더에 저장했어요</string>
+    <string name="msg_save_failed">저장하지 못했어요</string>
+    <string name="msg_save_unsupported">Android 10 이상에서만 저장할 수 있어요</string>
+
+    <string name="event">이벤트</string>
+
+    <!-- 포인트 선물 알림 -->
+    <string name="notice_channel_gift">포인트 선물</string>
+    <string name="notice_gift_title">포인트 선물이 도착했어요</string>
+    <string name="notice_gift_text">%1$s님이 %2$dP를 보냈어요</string>
+
+    <!-- 글 캐시 -->
+    <string name="msg_offline">서버에 연결할 수 없어서 저장된 글을 보여드려요</string>
+
+    <!-- 지문 로그인 -->
+    <string name="bio_login">지문으로 로그인</string>
+    <string name="bio_login_title">버그톡 로그인</string>
+    <string name="bio_login_subtitle">지문으로 로그인해요</string>
+    <string name="bio_enter_password">비밀번호 입력</string>
+    <string name="bio_setup_title">지문 로그인 설정</string>
+    <string name="bio_setup_subtitle">지문을 한 번 확인할게요</string>
+    <string name="bio_cancel">취소</string>
+    <string name="msg_bio_unavailable">이 기기에서는 지문 로그인을 쓸 수 없어요</string>
+    <string name="msg_bio_need_login">비밀번호로 다시 로그인한 뒤 켜 주세요</string>
+    <string name="msg_bio_on">지문 로그인을 켰어요</string>
+    <string name="msg_bio_off">지문 로그인을 껐어요</string>
+
+    <!-- 비밀번호 변경 -->
+    <string name="label_current_password">현재 비밀번호</string>
+    <string name="hint_current_password">지금 쓰는 비밀번호</string>
+    <string name="label_new_password">새 비밀번호</string>
+    <string name="hint_new_password">8자 이상</string>
+    <string name="label_new_password_confirm">새 비밀번호 확인</string>
+    <string name="hint_new_password_confirm">새 비밀번호를 한 번 더 입력하세요</string>
+    <string name="password_notice">비밀번호를 바꾸면 자동 로그인과 지문 로그인이 해제돼요. 새 비밀번호로 다시 로그인해 주세요.</string>
+    <string name="btn_change">변경하기</string>
+    <string name="msg_empty_password">모든 칸을 입력하세요</string>
+    <string name="msg_password_changed">비밀번호를 바꿨어요. 다시 로그인해 주세요</string>
+
+    <!-- 12단계: 보안 점검 -->
+    <string name="security_alert_title">보안 경고</string>
+    <string name="msg_rooted">루팅된 기기에서는 버그톡을 사용할 수 없어요. 앱을 종료할게요.</string>
+    <string name="msg_emulator">에뮬레이터에서는 버그톡을 사용할 수 없어요. 앱을 종료할게요.</string>
+    <string name="msg_tampered">앱이 변조된 것 같아요. 공식 앱을 다시 설치해 주세요.</string>
+    <string name="btn_exit">종료</string>
+
+    <!-- 12단계: 개발자 메뉴 -->
+    <string name="dev_menu">개발자 메뉴</string>
+    <string name="msg_dev_menu">개발자 메뉴가 열렸어요</string>
+    <string name="dev_notice">개발 중 테스트를 위한 메뉴예요. 출시 버전에서는 보이지 않아야 해요.</string>
+    <string name="dev_server">서버</string>
+    <string name="dev_server_url">서버 주소</string>
+    <string name="dev_account">계정</string>
+    <string name="dev_admin_login">관리자 계정으로 로그인</string>
+    <string name="dev_check">점검</string>
+    <string name="dev_skip_security">보안 점검 건너뛰기</string>
+    <string name="dev_saved_data">저장된 데이터 보기</string>
+    <string name="dev_app_info">앱 정보</string>
+    <string name="dev_version">버전</string>
+    <string name="dev_build">빌드</string>
+    <string name="btn_ok">확인</string>
+
+    <!-- 12단계: 선물 한도 -->
+    <string name="gift_limit_hint">한 번에 최대 10,000P까지 보낼 수 있어요</string>
+    <string name="msg_gift_limit">한 번에 10,000P까지만 보낼 수 있어요</string>
+</resources>

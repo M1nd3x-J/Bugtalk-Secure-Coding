@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 내 정보: 프로필 사진 변경 하단 시트 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="24dp">
+
+    <!-- 손잡이 -->
+    <View
+        android:layout_width="32dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_handle" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="20dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="8dp"
+        android:text="@string/profile_photo"
+        android:textColor="@color/gray_900"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/pick_photo_btn"
+        style="@style/BtSheetItem"
+        android:drawableStart="@drawable/ic_image"
+        android:text="@string/pick_photo" />
+
+    <TextView
+        android:id="@+id/reset_photo_btn"
+        style="@style/BtSheetItem"
+        android:drawableStart="@drawable/ic_person"
+        android:text="@string/reset_photo" />
+</LinearLayout>
