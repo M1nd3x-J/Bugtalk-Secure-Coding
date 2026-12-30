@@ -9,7 +9,6 @@
     android:orientation="vertical"
     tools:context=".MyPageActivity">
 
-    <!-- 상단 바 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -51,14 +50,12 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- 프로필 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <!-- 프로필 사진 + 카메라 표시 (누르면 사진 변경) -->
                 <FrameLayout
                     android:id="@+id/photo_btn"
                     android:layout_width="66dp"
@@ -112,7 +109,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- 포인트 카드 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -159,7 +155,6 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- 이메일 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -189,7 +184,6 @@
                 android:layout_height="1dp"
                 android:background="@color/gray_200" />
 
-            <!-- 연락처 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -227,8 +221,6 @@
                 android:layout_height="1dp"
                 android:background="@color/gray_200" />
 
-            <!-- 포인트 내역 -->
-            <!-- 포인트 내역 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -279,8 +271,6 @@
                 android:textSize="14sp"
                 android:visibility="gone" />
 
-            <!-- 메뉴 -->
-            <!-- 지문 로그인 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="48dp"

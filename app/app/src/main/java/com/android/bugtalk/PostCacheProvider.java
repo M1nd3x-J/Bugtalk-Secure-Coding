@@ -27,7 +27,6 @@ public class PostCacheProvider extends ContentProvider {
     public Cursor query(@NonNull Uri uri, @Nullable String[] projection, @Nullable String selection,
                         @Nullable String[] selectionArgs, @Nullable String sortOrder) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        // [취약점 심기] 받은 조건을 그대로 사용
         return db.query(PostCacheDb.TABLE, projection, selection, selectionArgs, null, null, sortOrder);
     }
 

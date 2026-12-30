@@ -75,7 +75,6 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // [시큐어 코딩] V01: 저장된 비밀번호로 재로그인하지 않고, refresh token 으로 새 토큰을 받는다
         if (session.isAutoLogin()) {
             String savedId = session.getUserId();
             String refreshToken = session.getRefreshToken();
@@ -104,9 +103,8 @@ public class LoginActivity extends AppCompatActivity {
                 .show();
     }
 
-    // [취약점 심기] 버전을 7번 누르면 개발자 메뉴
     private void onVersionTap() {
-        if (!BuildConfig.DEBUG) return;   // [시큐어] V03: 디버그 빌드에서만 개발자 메뉴 진입
+        if (!BuildConfig.DEBUG) return;
         versionTapCount++;
         if (versionTapCount >= 7) {
             versionTapCount = 0;
@@ -126,7 +124,6 @@ public class LoginActivity extends AppCompatActivity {
         try {
             cipher = BioCrypto.getDecryptCipher(iv);
         } catch (Exception e) {
-            // 키가 무효화됨(지문 재등록 등) → 저장을 비우고 비밀번호 로그인으로
             bioStore.clear();
             BioCrypto.deleteKey();
             inputPass.requestFocus();
@@ -153,7 +150,6 @@ public class LoginActivity extends AppCompatActivity {
                 });
     }
 
-    // [시큐어 코딩] V01: refresh token 으로 새 access token 을 받아 자동 로그인
     private void refreshLogin(String id, String refreshToken) {
         JSONObject body = new JSONObject();
         try {
@@ -181,7 +177,6 @@ public class LoginActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(String message) {
-                // 토큰이 만료/폐기됐으면 저장을 비우고 수동 로그인으로
                 session.clear();
                 inputId.setText(id);
             }
@@ -197,7 +192,6 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // 서버에 보낼 JSON : {"username": "...", "password": "..."}
         JSONObject body = new JSONObject();
         try {
             body.put("username", id);
@@ -215,7 +209,6 @@ public class LoginActivity extends AppCompatActivity {
                 ApiClient.setToken(response.optString("token"));
 
                 if (autoLogin.isChecked()) {
-                    // [시큐어 코딩] V01: 비번이 아니라 서버가 준 refresh token 을 저장
                     session.saveLogin(id, response.optString("refresh_token"));
                 } else {
                     session.clear();
@@ -223,7 +216,7 @@ public class LoginActivity extends AppCompatActivity {
 
                 JSONObject user = response.optJSONObject("user");
                 CurrentUser.set(user);
-                AnalyticsTracker.track(LoginActivity.this, "login");   // 12단계
+                AnalyticsTracker.track(LoginActivity.this, "login");
 
                 String nickname = (user != null) ? user.optString("nickname") : id;
 

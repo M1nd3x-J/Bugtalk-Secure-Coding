@@ -27,27 +27,25 @@ import org.json.JSONObject;
 import java.io.IOException;
 
 public class WriteActivity extends AppCompatActivity {
-    private int postId;   // -1 이면 새 글, 아니면 수정할 글 번호
+    private int postId;
 
     private EditText inputTitle;
     private EditText inputContent;
     private CheckBox secret;
     private Button submitBtn;
 
-    // 9단계: 이미지 첨부
     private MaterialButton attachBtn;
     private View attachPreview;
     private ImageView attachThumb;
     private TextView attachName;
     private TextView attachSize;
 
-    private String imageUrl;    // 서버에 올린 이미지 주소 (첨부 없으면 null)
-    private String imageName;   // 원래 파일 이름
+    private String imageUrl;
+    private String imageName;
 
-    // Photo Picker: 권한 없이, 사용자가 고른 사진 1장만 앱에 전달돼요
     private final ActivityResultLauncher<PickVisualMediaRequest> pickImage =
             registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
-                if (uri != null) {   // 고르지 않고 닫으면 null
+                if (uri != null) {
                     uploadImage(uri);
                 }
             });
@@ -86,7 +84,6 @@ public class WriteActivity extends AppCompatActivity {
 
         submitBtn.setOnClickListener(v -> submit());
 
-        // 수정 모드면 기존 내용 채우기
         postId = getIntent().getIntExtra("post_id", -1);
         if (postId != -1) {
             writeTitle.setText(R.string.edit_post);
@@ -125,7 +122,7 @@ public class WriteActivity extends AppCompatActivity {
                 Toast.makeText(WriteActivity.this,
                         postId == -1 ? R.string.msg_posted : R.string.msg_edited,
                         Toast.LENGTH_SHORT).show();
-                finish();   // 이전 화면으로 돌아가면 onResume 에서 새로고침
+                finish();
             }
 
             @Override
@@ -142,7 +139,6 @@ public class WriteActivity extends AppCompatActivity {
         }
     }
 
-    // 고른 사진을 서버에 올리고, 받은 주소를 첨부로 표시
     private void uploadImage(Uri uri) {
         byte[] data;
         try {
@@ -152,7 +148,7 @@ public class WriteActivity extends AppCompatActivity {
             return;
         }
         String fileName = ImageUtil.getFileName(this, uri);
-        String mimeType = getContentResolver().getType(uri);   // 예: image/jpeg
+        String mimeType = getContentResolver().getType(uri);
 
         setUploading(true);
         ApiClient.upload("/api/upload", data, fileName, mimeType, new ApiClient.ApiCallback() {
@@ -171,7 +167,6 @@ public class WriteActivity extends AppCompatActivity {
         });
     }
 
-    // 올리는 동안에는 등록·첨부 버튼 잠그기
     private void setUploading(boolean uploading) {
         submitBtn.setEnabled(!uploading);
         attachBtn.setEnabled(!uploading);
@@ -180,7 +175,6 @@ public class WriteActivity extends AppCompatActivity {
         }
     }
 
-    // 첨부 줄 표시 (url 이 null 이면 첨부 없음, size 가 -1 이면 크기 모름)
     private void showAttachment(String url, String name, long size) {
         imageUrl = url;
         imageName = name;
@@ -198,7 +192,6 @@ public class WriteActivity extends AppCompatActivity {
         attachSize.setVisibility(size >= 0 ? View.VISIBLE : View.GONE);
     }
 
-    // 입력한 글을 본문 HTML 로: 줄마다 <p> 로 감싸기
     private static String textToHtml(String text) {
         StringBuilder html = new StringBuilder();
         for (String line : text.split("\n")) {
@@ -207,7 +200,6 @@ public class WriteActivity extends AppCompatActivity {
         return html.toString();
     }
 
-    // 수정할 때: 본문 HTML 을 다시 입력칸용 글자로
     private static String htmlToText(String html) {
         if (html == null) return "";
         return html.replace("</p><p>", "\n")

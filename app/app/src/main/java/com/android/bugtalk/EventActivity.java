@@ -41,21 +41,19 @@ public class EventActivity extends AppCompatActivity {
     @SuppressLint("SetJavaScriptEnabled")
     private void setupWebView() {
         eventWeb.getSettings().setJavaScriptEnabled(true);
-        eventWeb.setWebViewClient(new WebViewClient());   // 페이지 안 링크를 눌러도 브라우저가 아니라 여기서 열기
-        eventWeb.addJavascriptInterface(new WebAppBridge(this), "BugTalk");   // 출석 버튼이 토큰을 받을 수 있게
+        eventWeb.setWebViewClient(new WebViewClient());
+        eventWeb.addJavascriptInterface(new WebAppBridge(this), "BugTalk");
     }
 
-    // 앱 안에서 열면 extra "url", 딥링크로 열면 bugtalk://event?url=... 의 url 값
     private String getEventUrl(Intent intent) {
         String url;
         Uri data = intent.getData();
         if (data != null) {
-            url = data.getQueryParameter("url");   // 딥링크로 전달된 값
+            url = data.getQueryParameter("url");
         } else {
             url = intent.getStringExtra("url");
         }
         if (url == null) return null;
-        // [시큐어] V16: 1차 도메인(앱 서버)만 허용 — 외부 URL 로딩 차단
         if (url.startsWith("/")) {
             return ApiClient.BASE_URL + url;
         }

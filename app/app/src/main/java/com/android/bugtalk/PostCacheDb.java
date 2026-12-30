@@ -25,12 +25,11 @@ public class PostCacheDb extends SQLiteOpenHelper {
                 + "comment_count INTEGER, "
                 + "view_count INTEGER, "
                 + "created_at INTEGER, "
-                + "content TEXT)");   // 본문은 상세 화면을 열었을 때 채워짐
+                + "content TEXT)");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // 캐시라서 구조가 바뀌면 그냥 지우고 다시 만들기
         db.execSQL("DROP TABLE IF EXISTS " + TABLE);
         onCreate(db);
     }

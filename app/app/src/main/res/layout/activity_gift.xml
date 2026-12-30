@@ -50,7 +50,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- 보유 포인트 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -95,7 +94,6 @@
                 android:layout_marginTop="16dp"
                 android:text="@string/label_amount" />
 
-            <!-- 입력칸 + 오른쪽 "P" : 바깥 상자가 테두리를 그림 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="48dp"

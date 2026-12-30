@@ -20,7 +20,6 @@ import org.json.JSONObject;
 import java.util.Map;
 
 public class DebugActivity extends AppCompatActivity {
-    // 앱이 쓰는 SharedPreferences 파일 이름들
     private static final String[] PREF_FILES = {"bugtalk_prefs", "bugtalk_bio", "bugtalk_notice", "bugtalk_debug"};
 
     @Override
@@ -48,12 +47,10 @@ public class DebugActivity extends AppCompatActivity {
                 DevConfig.setSkipSecurity(this, checked));
 
         findViewById(R.id.back_btn).setOnClickListener(v -> finish());
-        // [시큐어 코딩] V02: 하드코딩 자격증명으로 바로 로그인하던 기능 제거(서버 백도어 자체는 테마3)
         findViewById(R.id.admin_login_btn).setVisibility(android.view.View.GONE);
         findViewById(R.id.saved_data_btn).setOnClickListener(v -> showSavedData());
     }
 
-    // [취약점 심기] 앱이 저장한 값을 전부 보여 주기
     private void showSavedData() {
         StringBuilder sb = new StringBuilder();
         for (String name : PREF_FILES) {

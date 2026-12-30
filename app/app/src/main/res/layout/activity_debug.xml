@@ -60,7 +60,6 @@
                 android:textColor="@color/gray_600"
                 android:textSize="13sp" />
 
-            <!-- 서버 -->
             <TextView
                 style="@style/BtCaption"
                 android:text="@string/dev_server" />
@@ -88,7 +87,6 @@
                 android:layout_height="1dp"
                 android:background="@color/gray_200" />
 
-            <!-- 계정 -->
             <TextView
                 style="@style/BtCaption"
                 android:text="@string/dev_account" />
@@ -119,7 +117,6 @@
                 android:layout_height="1dp"
                 android:background="@color/gray_200" />
 
-            <!-- 점검 -->
             <TextView
                 style="@style/BtCaption"
                 android:text="@string/dev_check" />
@@ -171,7 +168,6 @@
                 android:layout_height="1dp"
                 android:background="@color/gray_200" />
 
-            <!-- 앱 정보 -->
             <TextView
                 style="@style/BtCaption"
                 android:text="@string/dev_app_info" />

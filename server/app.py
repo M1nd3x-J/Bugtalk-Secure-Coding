@@ -1,15 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-BugTalk 백엔드 (학습용 의도적 취약 서버)
-
-!!! 경고 !!!
-이 서버는 모의해킹 실습을 위해 일부러 취약하게 만들었습니다.
-- 반드시 내 PC(localhost)에서만 실행하세요. 외부에 공개하지 마세요.
-- 실제 개인정보나 실제 비밀번호를 넣지 마세요.
-
-에뮬레이터에서는 10.0.2.2:5000 으로 접속하면 PC의 127.0.0.1:5000 에 연결됩니다.
-취약점이 어디 있는지는 직접 찾아보세요. 정답지는 진단 단계에서 드립니다.
-"""
 import base64
 import hashlib
 import hmac
@@ -25,16 +13,12 @@ app.json.ensure_ascii = False
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "bugtalk.db")
-UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")  # 9단계: 업로드한 이미지가 저장되는 폴더
-app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 업로드 최대 10MB
+UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
-# [시큐어 코딩] V08: 하드코딩된 약한 secret 제거. 환경변수 우선, 없으면 기동 시 랜덤 생성
 JWT_SECRET = os.environ.get("BUGTALK_JWT_SECRET") or os.urandom(32).hex()
 
 
-# ---------------------------------------------------------------------------
-# DB
-# ---------------------------------------------------------------------------
 def get_db():
     if "db" not in g:
         g.db = sqlite3.connect(DB_PATH)
@@ -146,7 +130,6 @@ def init_db():
 
 
 def migrate(db):
-    # 예전 버전에서 만든 bugtalk.db 에 새 컬럼이 없으면 추가
     def columns(table):
         return [r[1] for r in db.execute("PRAGMA table_info(%s)" % table)]
 
@@ -163,7 +146,6 @@ def migrate(db):
 
 
 def seed_point_logs(db):
-    # 8단계: 포인트 내역 확인용 예시 (내역이 비어 있을 때 한 번만)
     if db.execute("SELECT COUNT(*) FROM point_logs").fetchone()[0] > 0:
         return
     now = int(time.time())
@@ -178,7 +160,6 @@ def seed_point_logs(db):
 
 
 def seed_images(db):
-    # 9단계: 예시 이미지 연결 (DB 마다 한 번만, uploads 폴더에 예시 파일이 있을 때)
     if db.execute("PRAGMA user_version").fetchone()[0] >= 9:
         return
     samples = {
@@ -201,7 +182,6 @@ def seed_images(db):
 
 
 def seed_more_posts(db):
-    # 5단계: 목록 화면 확인용 예시 글 (기본 글 3개만 있을 때 한 번만 추가)
     if db.execute("SELECT COUNT(*) FROM posts").fetchone()[0] > 3:
         return
     now = int(time.time())
@@ -228,9 +208,6 @@ def seed_more_posts(db):
     )
 
 
-# ---------------------------------------------------------------------------
-# 아주 단순한 JWT 구현
-# ---------------------------------------------------------------------------
 def b64url(data):
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
@@ -242,7 +219,6 @@ def b64url_decode(text):
 def make_token(user):
     header = {"alg": "HS256", "typ": "JWT"}
     now = int(time.time())
-    # [시큐어 코딩] V08: 만료시각(exp) 포함 — 1시간 후 만료
     payload = {"sub": user["username"], "uid": user["id"], "role": user["role"],
                "iat": now, "exp": now + 3600}
     signing_input = b64url(json.dumps(header).encode()) + "." + b64url(json.dumps(payload).encode())
@@ -257,13 +233,11 @@ def parse_token(token):
         payload = json.loads(b64url_decode(p))
     except Exception:
         return None
-    # [시큐어 코딩] V08: alg=none 거부, HS256 강제
     if header.get("alg") != "HS256":
         return None
     expected = hmac.new(JWT_SECRET.encode(), (h + "." + p).encode(), hashlib.sha256).digest()
     if not hmac.compare_digest(b64url(expected), s):
         return None
-    # [시큐어 코딩] V08: 만료 검증
     if int(payload.get("exp", 0)) < int(time.time()):
         return None
     return payload
@@ -283,9 +257,6 @@ def require_login():
     return claims, None
 
 
-# ---------------------------------------------------------------------------
-# 인증
-# ---------------------------------------------------------------------------
 @app.post("/api/login")
 def login():
     data = request.get_json(silent=True) or {}
@@ -294,8 +265,6 @@ def login():
     db = get_db()
     user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
 
-    # [시큐어 코딩] V04: devadmin 백도어 제거 — 모든 계정이 동일한 비밀번호 검증을 거친다
-    # [시큐어 코딩] V05: 아이디 존재 여부를 노출하지 않도록 동일한 메시지/상태코드로 응답
     if user is None or user["password"] != md5(password):
         return jsonify({"ok": False, "message": "아이디 또는 비밀번호가 올바르지 않습니다."}), 401
 
@@ -303,7 +272,6 @@ def login():
 
 
 def make_refresh_token(user):
-    # [시큐어 코딩] V01: 비밀번호 대신 서버가 발급/폐기하는 refresh token
     token = os.urandom(32).hex()
     db = get_db()
     db.execute(
@@ -340,7 +308,6 @@ def logout():
 
 @app.post("/api/refresh-token")
 def issue_refresh_token():
-    # [시큐어 코딩] V07: 로그인된 세션이 지문 로그인용 refresh token 을 발급받는다
     claims, err = require_login()
     if err:
         return err
@@ -377,7 +344,6 @@ def change_password():
     if err:
         return err
     data = request.get_json(silent=True) or {}
-    # [시큐어 코딩] V12: 대상 계정을 본문이 아니라 토큰(claims)에서 가져온다 — 타인 계정 변경 차단
     username = claims["sub"]
     current_password = data.get("current_password", "")
     new_password = data.get("new_password", "")
@@ -387,7 +353,6 @@ def change_password():
     user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
     if user is None:
         return jsonify({"ok": False, "message": "사용자를 찾을 수 없습니다."}), 404
-    # [시큐어 코딩] V12: 현재 비밀번호를 반드시 확인한다
     if user["password"] != md5(current_password):
         return jsonify({"ok": False, "message": "현재 비밀번호가 올바르지 않습니다."}), 401
     db.execute("UPDATE users SET password = ? WHERE username = ?", (md5(new_password), username))
@@ -419,17 +384,13 @@ def me():
     return jsonify({"ok": True, "user": user_json(user)})
 
 
-# ---------------------------------------------------------------------------
-# 게시판
-# ---------------------------------------------------------------------------
 @app.get("/api/posts")
 def list_posts():
-    # [시큐어 코딩] V06: 게시판 조회도 인증 필요
     claims, err = require_login()
     if err:
         return err
     q = request.args.get("q", "")
-    search_type = request.args.get("type", "title")  # title | content | title_content | author
+    search_type = request.args.get("type", "title")
     conditions = {
         "title": "p.title LIKE ?",
         "content": "p.content LIKE ?",
@@ -453,7 +414,6 @@ def list_posts():
 
 @app.get("/api/posts/<int:post_id>")
 def get_post(post_id):
-    # [시큐어 코딩] V06: 상세 조회도 인증 필요
     claims, err = require_login()
     if err:
         return err
@@ -465,10 +425,8 @@ def get_post(post_id):
     ).fetchone()
     if row is None:
         return jsonify({"ok": False, "message": "글이 없습니다."}), 404
-    # [시큐어 코딩] V09: 비밀글은 작성자 본인 또는 관리자만 열람
     if row["is_secret"] and row["author_id"] != claims["uid"] and claims["role"] != "admin":
         return jsonify({"ok": False, "message": "비밀글입니다."}), 403
-    # 조회수는 열람 권한을 확인한 뒤 증가
     db.execute("UPDATE posts SET view_count = view_count + 1 WHERE id = ?", (post_id,))
     db.commit()
     comments = db.execute(
@@ -508,7 +466,6 @@ def update_post(post_id):
     claims, err = require_login()
     if err:
         return err
-    # [시큐어 코딩] V09: 작성자 본인 또는 관리자만 수정 가능
     db = get_db()
     owner = db.execute("SELECT author_id FROM posts WHERE id = ?", (post_id,)).fetchone()
     if owner is None:
@@ -522,7 +479,6 @@ def update_post(post_id):
         "is_secret = COALESCE(?, is_secret) WHERE id = ?",
         (data.get("title"), data.get("content"), secret_flag, post_id),
     )
-    # 9단계: image_url 키가 있으면 첨부 이미지 교체 (null 이면 첨부 삭제)
     if cur.rowcount and "image_url" in data:
         image_url = data.get("image_url") or None
         db.execute(
@@ -540,7 +496,6 @@ def delete_post(post_id):
     claims, err = require_login()
     if err:
         return err
-    # [시큐어 코딩] V09: 작성자 본인 또는 관리자만 삭제 가능
     db = get_db()
     owner = db.execute("SELECT author_id FROM posts WHERE id = ?", (post_id,)).fetchone()
     if owner is None:
@@ -573,9 +528,6 @@ def add_comment(post_id):
     return jsonify({"ok": True})
 
 
-# ---------------------------------------------------------------------------
-# 9단계: 이미지 업로드
-# ---------------------------------------------------------------------------
 @app.post("/api/upload")
 def upload():
     claims, err = require_login()
@@ -603,16 +555,13 @@ def set_profile_image():
     if err:
         return err
     data = request.get_json(silent=True) or {}
-    image_url = data.get("image_url") or None  # null 이면 기본 이미지로
+    image_url = data.get("image_url") or None
     db = get_db()
     db.execute("UPDATE users SET profile_image = ? WHERE username = ?", (image_url, claims["sub"]))
     db.commit()
     return jsonify({"ok": True, "profile_image": image_url})
 
 
-# ---------------------------------------------------------------------------
-# 포인트
-# ---------------------------------------------------------------------------
 @app.get("/api/points")
 def my_points():
     claims, err = require_login()
@@ -637,14 +586,12 @@ def send_points():
     if err:
         return err
     data = request.get_json(silent=True) or {}
-    # [시큐어 코딩] V10: 보내는 사람은 토큰에서만 결정 (본문 from 무시)
     from_user = claims["sub"]
     to_user = data.get("to", "")
     try:
         amount = int(data.get("amount", 0))
     except (TypeError, ValueError):
         return jsonify({"ok": False, "message": "포인트 수량이 올바르지 않습니다."}), 400
-    # [시큐어 코딩] V10: 음수·0 차단, 서버에서 한도 검증
     if amount <= 0:
         return jsonify({"ok": False, "message": "보낼 포인트 수량이 올바르지 않습니다."}), 400
     if amount > 10000:
@@ -668,9 +615,6 @@ def send_points():
     return jsonify({"ok": True, "message": f"{to_user}님에게 {amount} 포인트를 보냈습니다."})
 
 
-# ---------------------------------------------------------------------------
-# 관리자
-# ---------------------------------------------------------------------------
 @app.get("/api/admin/users")
 def admin_users():
     claims, err = require_login()
@@ -683,9 +627,6 @@ def admin_users():
     return jsonify({"ok": True, "users": [dict(r) for r in rows]})
 
 
-# ---------------------------------------------------------------------------
-# 10단계: 이벤트 (출석 체크)
-# ---------------------------------------------------------------------------
 EVENTS = [
     {"id": 1, "title": "12월 출석 체크하면 매일 100P", "url": "/event/attendance"},
 ]
@@ -725,7 +666,6 @@ function done() {
 function token() {
   return window.BugTalk ? BugTalk.getToken() : null;
 }
-// 페이지를 열었을 때 오늘 이미 출석했으면 처음부터 "출석 완료"로 보여 주기
 (function () {
   var t = token();
   if (!t) return;
@@ -735,7 +675,6 @@ function token() {
     .catch(function () {});
 })();
 function attend() {
-  // 앱의 WebView 안이면 앱이 넣어 준 BugTalk 객체로 로그인 토큰을 받아요
   var token = window.BugTalk ? BugTalk.getToken() : null;
   if (!token) { msg("앱에서 로그인한 뒤 눌러 주세요"); return; }
   fetch("/api/attendance", { method: "POST", headers: { "Authorization": "Bearer " + token } })
@@ -789,12 +728,8 @@ def attend():
     return jsonify({"ok": True, "message": "출석 완료! 100P를 받았어요"})
 
 
-# ---------------------------------------------------------------------------
-# 12단계: 사용 통계 수집
-# ---------------------------------------------------------------------------
 @app.post("/api/analytics")
 def collect_analytics():
-    # [시큐어 코딩] V02/V32: 앱에 하드코딩한 키를 쓰지 않는다(익명 통계 수집)
     data = request.get_json(silent=True) or {}
     db = get_db()
     db.execute(
@@ -807,7 +742,6 @@ def collect_analytics():
 
 @app.get("/api/analytics")
 def list_analytics():
-    # [시큐어 코딩] V32: 하드코딩 키 대신 관리자 인증 필요(PII 는 애초에 수집하지 않음)
     claims, err = require_login()
     if err:
         return err
@@ -830,5 +764,4 @@ def index():
 
 if __name__ == "__main__":
     init_db()
-    # 127.0.0.1 에만 바인딩: 같은 PC 의 에뮬레이터(10.0.2.2)에서만 접속 가능
     app.run(host="127.0.0.1", port=5000, debug=False)

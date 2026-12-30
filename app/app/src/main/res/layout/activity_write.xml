@@ -9,7 +9,6 @@
     android:orientation="vertical"
     tools:context=".WriteActivity">
 
-    <!-- 상단 바 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -90,7 +89,6 @@
                 android:paddingTop="12dp"
                 android:paddingBottom="12dp" />
 
-            <!-- 첨부한 이미지 (고르면 보임) -->
             <LinearLayout
                 android:id="@+id/attach_preview"
                 android:layout_width="match_parent"
@@ -147,7 +145,6 @@
                     app:tint="@color/gray_600" />
             </LinearLayout>
 
-            <!-- 이미지 첨부 / 변경 버튼 -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/attach_btn"
                 style="@style/Widget.Material3.Button.OutlinedButton"

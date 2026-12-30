@@ -10,7 +10,6 @@ import java.util.List;
 
 public class PostCache {
 
-    // 서버에서 받은 목록 저장 (이미 있는 글은 고치고, 없는 글은 추가)
     public static void savePosts(Context context, List<Post> posts) {
         ContentResolver resolver = context.getContentResolver();
         for (Post post : posts) {
@@ -33,7 +32,6 @@ public class PostCache {
         }
     }
 
-    // 상세 화면에서 받은 본문 저장
     public static void saveContent(Context context, int postId, String content) {
         ContentValues values = new ContentValues();
         values.put("content", content);
@@ -41,12 +39,10 @@ public class PostCache {
                 "id = ?", new String[]{String.valueOf(postId)});
     }
 
-    // 저장된 글에서 검색 (검색어가 비면 전부)
     public static List<Post> search(Context context, String type, String keyword) {
         String selection = null;
         String[] args = null;
         if (!keyword.isEmpty()) {
-            // [시큐어] V19: 검색어를 문자열에 붙이지 않고 ? 파라미터로 바인딩
             String like = "%" + keyword + "%";
             switch (type) {
                 case "content":       selection = "content LIKE ?"; args = new String[]{like}; break;

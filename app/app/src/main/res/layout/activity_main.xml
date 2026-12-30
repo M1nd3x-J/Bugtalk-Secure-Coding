@@ -13,7 +13,6 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- 상단 바 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="56dp"
@@ -41,7 +40,6 @@
                 app:tint="@color/gray_600" />
         </LinearLayout>
 
-        <!-- 검색 구분 + 검색어 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -84,7 +82,6 @@
                 android:textSize="15sp" />
         </LinearLayout>
 
-        <!-- 이벤트 배너 (진행 중인 이벤트가 있을 때만 보임) -->
         <LinearLayout
             android:id="@+id/event_banner"
             android:layout_width="match_parent"
@@ -145,7 +142,6 @@
             android:layout_height="1dp"
             android:background="@color/gray_200" />
 
-        <!-- 목록 + 빈 목록 안내 -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -170,7 +166,6 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- 글쓰기 버튼  -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/write_btn"
         android:layout_width="wrap_content"

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- [시큐어] V11: 기본은 평문 금지 + 시스템 신뢰 앵커만. 개발용 로컬 서버에만 평문 허용 -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>

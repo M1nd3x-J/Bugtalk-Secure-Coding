@@ -45,7 +45,6 @@ public class MainActivity extends AppCompatActivity {
     private TextView eventTitle;
     private String eventUrl;
 
-    // 알림 권한 요청 창. 허용하든 거절하든 따로 할 일은 없음
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
 
@@ -95,7 +94,6 @@ public class MainActivity extends AppCompatActivity {
         askNotificationPermission();
     }
 
-    // Android 13 이상은 알림을 띄우려면 사용자에게 허락을 받아야 함
     private void askNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
@@ -118,7 +116,6 @@ public class MainActivity extends AppCompatActivity {
         GiftChecker.check(this);
     }
 
-    // 진행 중인 이벤트가 있으면 첫 번째 이벤트를 배너로 보여 주기
     private void loadEvents() {
         ApiClient.get("/api/events", new ApiClient.ApiCallback() {
             @Override
@@ -130,13 +127,13 @@ public class MainActivity extends AppCompatActivity {
                     return;
                 }
                 eventTitle.setText(first.optString("title"));
-                eventUrl = ImageUtil.url(first.optString("url"));   // "/event/..." -> 전체 주소
+                eventUrl = ImageUtil.url(first.optString("url"));
                 eventBanner.setVisibility(View.VISIBLE);
             }
 
             @Override
             public void onFailure(String message) {
-                eventBanner.setVisibility(View.GONE);   // 배너는 실패해도 조용히 숨기기
+                eventBanner.setVisibility(View.GONE);
             }
         });
     }
@@ -184,7 +181,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
                 if (keyword.isEmpty()) {
-                    PostCache.savePosts(MainActivity.this, posts);   // 전체 목록일 때만 캐시에 저장
+                    PostCache.savePosts(MainActivity.this, posts);
                 }
                 adapter.setPosts(posts);
                 emptyText.setVisibility(posts.isEmpty() ? View.VISIBLE : View.GONE);
@@ -192,7 +189,6 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(String message) {
-                // 서버에 못 붙으면 저장된 글에서 찾아 보여 주기
                 List<Post> cached = PostCache.search(MainActivity.this, SEARCH_TYPE_KEYS[selectedType], keyword);
                 adapter.setPosts(cached);
                 emptyText.setVisibility(cached.isEmpty() ? View.VISIBLE : View.GONE);

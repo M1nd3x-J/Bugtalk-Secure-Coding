@@ -61,7 +61,6 @@ public class ChangePasswordActivity extends AppCompatActivity {
 
         JSONObject body = new JSONObject();
         try {
-            // [시큐어 코딩] V12: 대상 계정은 서버가 토큰에서 판단한다 (username 미전송)
             body.put("current_password", current);
             body.put("new_password", newPass);
         } catch (JSONException e) {
@@ -84,7 +83,6 @@ public class ChangePasswordActivity extends AppCompatActivity {
         });
     }
 
-    // 저장된 로그인 정보(자동 로그인, 지문 로그인)를 모두 지우고 로그인 화면으로
     private void logoutAll() {
         new SessionManager(this).clear();
         new BioStore(this).clear();

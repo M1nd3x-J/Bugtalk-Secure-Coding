@@ -8,7 +8,7 @@ public class Post {
     public final int id;
     public final String title;
     public final String author;
-    public final String authorImage;   // 프로필 사진 주소 (없으면 null)
+    public final String authorImage;
     public final boolean secret;
     public final boolean hasImage;
     public final int commentCount;
@@ -27,7 +27,6 @@ public class Post {
         createdAt = json.optLong("created_at");
     }
 
-    // 글 캐시(DB)에서 읽은 한 줄로 만들기
     public Post(Cursor c) {
         id = c.getInt(c.getColumnIndexOrThrow("id"));
         title = c.getString(c.getColumnIndexOrThrow("title"));

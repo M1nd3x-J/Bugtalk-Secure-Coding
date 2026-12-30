@@ -4,11 +4,11 @@
     <color name="white">#FFFFFFFF</color>
     <color name="red">#D64545</color>
 
-    <color name="blue">#2B59C3</color>       <!-- 포인트 색: 버튼, 로고, 링크 -->
-    <color name="gray_900">#1F2328</color>   <!-- 본문 글자 -->
-    <color name="gray_600">#5F6670</color>   <!-- 보조 글자, 라벨 -->
-    <color name="gray_400">#8A8F98</color>   <!-- 입력칸 안내 문구(hint) -->
-    <color name="gray_300">#D0D5DD</color>   <!-- 입력칸 테두리 -->
+    <color name="blue">#2B59C3</color>
+    <color name="gray_900">#1F2328</color>
+    <color name="gray_600">#5F6670</color>
+    <color name="gray_400">#8A8F98</color>
+    <color name="gray_300">#D0D5DD</color>
     <color name="gray_200">#E3E6EA</color>
     <color name="gray_100">#F4F5F7</color>
 </resources>

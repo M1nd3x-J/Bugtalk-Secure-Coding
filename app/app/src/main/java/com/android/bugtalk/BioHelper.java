@@ -18,7 +18,6 @@ public class BioHelper {
         void onFail();
     }
 
-    // [시큐어 코딩] V07: 지문 인증을 Keystore 키(CryptoObject)에 묶기 위한 콜백
     public interface CryptoCallback {
         void onSuccess(BiometricPrompt.CryptoObject crypto);
         void onFail();
@@ -38,7 +37,6 @@ public class BioHelper {
                 .build();
     }
 
-    // [시큐어 코딩] V07: CryptoObject 를 넘겨, 실제 생체 인증이 있어야만 Cipher 가 동작한다
     public static void showForCrypto(FragmentActivity activity, String title, String subtitle,
                                      String negativeText, Cipher cipher, CryptoCallback callback) {
         BiometricPrompt prompt = new BiometricPrompt(activity,

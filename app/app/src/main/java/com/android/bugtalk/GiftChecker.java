@@ -8,7 +8,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class GiftChecker {
-    // 로그아웃할 때 bugtalk_prefs가 통째로 지워지기 때문에 따로 저장
     private static final String PREF_NAME = "bugtalk_notice";
 
     public static void check(Context context) {
@@ -16,7 +15,7 @@ public class GiftChecker {
             return;
         }
         Context appContext = context.getApplicationContext();
-        String key = "last_log_id_" + CurrentUser.username;   // 계정마다 따로 기억
+        String key = "last_log_id_" + CurrentUser.username;
 
         ApiClient.get("/api/points", new ApiClient.ApiCallback() {
             @Override
@@ -35,8 +34,8 @@ public class GiftChecker {
                     PointLog log = new PointLog(item);
                     maxId = Math.max(maxId, log.id);
 
-                    if (lastId == -1 || log.id <= lastId) continue;   // 처음 확인할 때는 알림 없이 기준만 저장
-                    if (log.isSent() || log.isEvent()) continue;       // 내가 보낸 것, 출석 포인트는 제외
+                    if (lastId == -1 || log.id <= lastId) continue;
+                    if (log.isSent() || log.isEvent()) continue;
                     sendGiftBroadcast(appContext, log);
                 }
                 prefs.edit().putInt(key, maxId).apply();
@@ -44,7 +43,6 @@ public class GiftChecker {
 
             @Override
             public void onFailure(String message) {
-                // 알림 확인은 실패해도 조용히 넘어가기
             }
         });
     }
@@ -56,7 +54,7 @@ public class GiftChecker {
         intent.putExtra("from", log.fromNickname);
         intent.putExtra("amount", log.amount);
         intent.putExtra("memo", log.memo);
-        intent.putExtra("next", new Intent(context, MyPageActivity.class));   // 알림을 누르면 열 화면
+        intent.putExtra("next", new Intent(context, MyPageActivity.class));
         context.sendBroadcast(intent);
     }
 }

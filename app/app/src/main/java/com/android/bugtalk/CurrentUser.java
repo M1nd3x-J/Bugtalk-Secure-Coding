@@ -6,8 +6,8 @@ public class CurrentUser {
     public static String username;
     public static String nickname;
     public static String role;
-    public static String email;     // 12단계
-    public static String phone;     // 12단계
+    public static String email;
+    public static String phone;
 
     public static void set(JSONObject user) {
         if (user==null)
@@ -16,16 +16,16 @@ public class CurrentUser {
         username = user.optString("username");
         nickname = user.optString("nickname");
         role = user.optString("role");
-        email = user.optString("email");     // 12단계
-        phone = user.optString("phone");     // 12단계
+        email = user.optString("email");
+        phone = user.optString("phone");
     }
 
     public static void clear() {
         username = null;
         nickname = null;
         role = null;
-        email = null;     // 12단계
-        phone = null;     // 12단계
+        email = null;
+        phone = null;
     }
 
     public static boolean isAdmin() {

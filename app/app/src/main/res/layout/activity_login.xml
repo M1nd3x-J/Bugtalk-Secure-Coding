@@ -72,7 +72,6 @@
             android:layout_marginTop="8dp"
             android:text="@string/btn_login" />
 
-        <!-- 지문 로그인을 켜 둔 기기에서만 보임 -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/bio_login_btn"
             style="@style/BtButtonOutline"
@@ -107,7 +106,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 남는 공간을 채워서 버전 표시를 맨 아래로 밀어냄 -->
         <Space
             android:layout_width="match_parent"
             android:layout_height="0dp"

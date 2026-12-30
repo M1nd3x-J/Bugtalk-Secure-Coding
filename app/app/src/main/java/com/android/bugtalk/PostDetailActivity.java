@@ -78,7 +78,7 @@ public class PostDetailActivity extends AppCompatActivity {
         });
 
         postId = getIntent().getIntExtra("post_id", -1);
-        AnalyticsTracker.track(this, "post_view");   // 12단계
+        AnalyticsTracker.track(this, "post_view");
 
         postTitle = findViewById(R.id.post_title);
         postAuthor = findViewById(R.id.post_author);
@@ -88,7 +88,7 @@ public class PostDetailActivity extends AppCompatActivity {
         postImage = findViewById(R.id.post_image);
         postImage.setOnLongClickListener(v -> {
             showImageMenu();
-            return true;   // true: 길게 누르기를 여기서 처리했다는 뜻
+            return true;
         });
 
         postContent = findViewById(R.id.post_content);
@@ -121,7 +121,6 @@ public class PostDetailActivity extends AppCompatActivity {
     }
 
     private void setupWebView() {
-        // [시큐어] 본문은 표시 전용 — 자바스크립트와 앱 브리지를 모두 끈다(저장형 XSS 차단)
         WebSettings settings = postContent.getSettings();
         settings.setJavaScriptEnabled(false);
     }
@@ -158,13 +157,11 @@ public class PostDetailActivity extends AppCompatActivity {
         authorImage.setVisibility(authorImagePath != null ? View.VISIBLE : View.GONE);
         ImageUtil.load(authorImage, authorImagePath);
 
-        // 비밀글은 작성자와 운영자만 볼 수 있음
         boolean secret = post.optInt("is_secret") == 1;
         boolean canRead = !secret
                 || post.optString("author_username").equals(CurrentUser.username)
                 || CurrentUser.isAdmin();
 
-        // 첨부 이미지
         String imagePath = post.isNull("image_url") ? null : post.optString("image_url");
         postImage.setVisibility(canRead && imagePath != null ? View.VISIBLE : View.GONE);
         ImageUtil.load(postImage, canRead ? imagePath : null);
@@ -196,7 +193,6 @@ public class PostDetailActivity extends AppCompatActivity {
         commentTotal.setText(String.valueOf(comments.size()));
     }
 
-    // 서버가 준 HTML 본문을 글자 크기, 여백 스타일과 함께 WebView에 표시
     private void showContent(String html) {
         String page = "<html><head>"
                 + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
@@ -230,7 +226,7 @@ public class PostDetailActivity extends AppCompatActivity {
                 commentBtn.setEnabled(true);
                 inputComment.setText("");
                 hideKeyboard();
-                loadPost();   // 새 댓글이 보이게 다시 불러오기
+                loadPost();
             }
 
             @Override
@@ -297,7 +293,6 @@ public class PostDetailActivity extends AppCompatActivity {
         });
     }
 
-    // 하단 시트: 기기에 저장 / 공유하기
     private void showImageMenu() {
         if (currentPost == null || currentPost.isNull("image_url")) return;
 
@@ -317,10 +312,9 @@ public class PostDetailActivity extends AppCompatActivity {
         sheet.show();
     }
 
-    // 서버에서 이미지를 받아서 저장(save=true) 또는 공유
     private void downloadImage(boolean save) {
         String url = ImageUtil.url(currentPost.optString("image_url"));
-        String fileName = currentPost.optString("image_name", "image.png");   // 글쓴이가 올린 원래 파일 이름
+        String fileName = currentPost.optString("image_name", "image.png");
 
         ApiClient.download(url, new ApiClient.BytesCallback() {
             @Override
@@ -339,7 +333,6 @@ public class PostDetailActivity extends AppCompatActivity {
         });
     }
 
-    // [시큐어] V17: 공용 저장소 대신 앱 전용 외부 저장소(Pictures/BugTalk)에 저장 — 다른 앱이 읽지 못함
     private void saveToDownloads(byte[] data, String fileName) {
         String safe = safeName(fileName);
         File dir = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), "BugTalk");
@@ -353,22 +346,20 @@ public class PostDetailActivity extends AppCompatActivity {
         }
     }
 
-    // [시큐어] V21: 파일 이름에서 경로 요소를 제거해 경로 조작을 막는다
     private String safeName(String name) {
         if (name == null || name.isEmpty()) return "image.png";
-        String base = new File(name).getName();            // 디렉터리 부분 제거
-        base = base.replaceAll("[^A-Za-z0-9._-]", "_");    // 허용 문자만
+        String base = new File(name).getName();
+        base = base.replaceAll("[^A-Za-z0-9._-]", "_");
         if (base.isEmpty() || base.equals(".") || base.equals("..")) return "image.png";
         return base;
     }
 
-    // 앱 cache 폴더에 임시 파일로 쓰고, FileProvider Uri 로 다른 앱에 공유
     private void shareImage(byte[] data, String fileName) {
         File dir = new File(getCacheDir(), "shared");
-        File file = new File(dir, safeName(fileName));   // [시큐어] V21: 파일명 정규화
+        File file = new File(dir, safeName(fileName));
         try {
             File parent = file.getParentFile();
-            if (parent != null) parent.mkdirs();   // 폴더가 없으면 만들기
+            if (parent != null) parent.mkdirs();
             try (FileOutputStream out = new FileOutputStream(file)) {
                 out.write(data);
             }
@@ -382,7 +373,7 @@ public class PostDetailActivity extends AppCompatActivity {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("image/*");
         intent.putExtra(Intent.EXTRA_STREAM, uri);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);   // 받는 앱에게 이 파일 읽기 권한
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         startActivity(Intent.createChooser(intent, getString(R.string.share)));
     }
 }

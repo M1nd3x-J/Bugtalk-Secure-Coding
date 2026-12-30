@@ -8,7 +8,6 @@ public class BioStore {
     private static final String PREF_NAME = "bugtalk_bio";
     private static final String KEY_ENABLED = "enabled";
     private static final String KEY_ID = "user_id";
-    // [시큐어 코딩] V07: 생체인증 전용 Keystore 키로 암호화한 refresh token (IV + 암호문)
     private static final String KEY_IV = "token_iv";
     private static final String KEY_CT = "token_ct";
 

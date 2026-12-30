@@ -18,7 +18,6 @@
         <activity
             android:name=".EventActivity"
             android:exported="true">
-            <!-- 딥링크: bugtalk://event?url=... 로 이 화면을 바로 열기 -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
@@ -63,12 +62,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!-- [시큐어 코딩] V06: 외부에서 직접 실행해 로그인을 우회하지 못하도록 비공개 -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
 
-        <!-- [취약점 심기] -->
         <receiver
             android:name=".PointReceiver"
             android:enabled="true"
@@ -78,8 +75,6 @@
             </intent-filter>
         </receiver>
 
-        <!-- [취약점 심기] -->
-        <!-- [시큐어] V19: 앱 내부 전용 캐시 — 외부 앱 접근 차단 -->
         <provider
             android:name=".PostCacheProvider"
             android:authorities="com.android.bugtalk.postcache"

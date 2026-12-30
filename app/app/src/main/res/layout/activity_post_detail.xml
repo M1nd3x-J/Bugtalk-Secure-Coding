@@ -9,7 +9,6 @@
     android:orientation="vertical"
     tools:context=".PostDetailActivity">
 
-    <!-- 상단 바 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -36,7 +35,6 @@
             android:textColor="@color/gray_900"
             android:textSize="16sp" />
 
-        <!-- 수정/삭제 메뉴 (7단계에서 작성자에게만 보이게) -->
         <ImageButton
             android:id="@+id/more_btn"
             android:layout_width="48dp"
@@ -58,7 +56,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- 제목, 작성자 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -116,13 +113,11 @@
                 android:layout_height="1dp"
                 android:background="@color/gray_200" />
 
-            <!-- 본문 (HTML) -->
             <WebView
                 android:id="@+id/post_content"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
-            <!-- 첨부 이미지 -->
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/post_image"
                 android:layout_width="match_parent"
@@ -144,7 +139,6 @@
                 android:textSize="15sp"
                 android:visibility="gone" />
 
-            <!-- 본문과 댓글 사이 띠 -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="8dp"
@@ -192,7 +186,6 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- 하단 댓글 입력 -->
     <LinearLayout
         android:id="@+id/comment_bar"
         android:layout_width="match_parent"

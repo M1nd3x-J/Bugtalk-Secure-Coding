@@ -47,7 +47,6 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.ViewHolder> {
         Context context = holder.itemView.getContext();
 
         holder.postTitle.setText(post.title);
-        // 앞: 비밀글이면 자물쇠, 뒤: 이미지 첨부면 이미지 아이콘 (0 = 그림 없음)
         holder.postTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(
                 post.secret ? R.drawable.ic_lock : 0,
                 0,
@@ -56,9 +55,8 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.ViewHolder> {
 
         holder.postMeta.setText(context.getString(R.string.post_meta, post.author, TimeUtil.format(context, post.createdAt)));
 
-        // 프로필 사진을 등록한 사람만 표시
         holder.authorImage.setVisibility(post.authorImage != null ? View.VISIBLE : View.GONE);
-        ImageUtil.load(holder.authorImage, post.authorImage);   // 재사용된 줄이면 이전 사진 지우기
+        ImageUtil.load(holder.authorImage, post.authorImage);
 
         holder.commentCount.setText(String.valueOf(post.commentCount));
         holder.viewCount.setText(String.valueOf(post.viewCount));

@@ -41,13 +41,10 @@ public class ApiClient {
         void onFailure(String message);
     }
 
-    // [시큐어] V11: 모든 인증서를 신뢰하던 trust-all/호스트명 무검증을 제거.
-    // 기본 OkHttpClient는 시스템 신뢰 저장소로 인증서와 호스트명을 정상 검증한다.
     private static OkHttpClient createClient() {
         return new OkHttpClient.Builder().build();
     }
 
-    // 12단계: AnalyticsTracker도 같은 client를 쓰도록
     public static OkHttpClient getClient() {
         return client;
     }
@@ -57,7 +54,6 @@ public class ApiClient {
     }
 
     public static void post(String path, JSONObject body, ApiCallback callback) {
-        // [시큐어] V13: 요청 본문(비밀번호 등)을 로그로 남기지 않는다
         Request.Builder builder = new Request.Builder()
                 .url(BASE_URL + path)
                 .post(RequestBody.create(body.toString(), JSON));
@@ -73,10 +69,8 @@ public class ApiClient {
             builder.header("Authorization", "Bearer " + token);
         }
         Request request = builder.build();
-        // [시큐어] V13: 토큰을 로그로 남기지 않는다
         Log.d(TAG, "--> " + request.method() + " " + request.url());
 
-        // enqueue: 백그라운드 스레드에서 요청하고, 끝나면 아래 콜백을 호출
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
@@ -87,13 +81,12 @@ public class ApiClient {
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
                 String text = response.body() != null ? response.body().string() : "";
-                // [시큐어] V13: 응답 본문(PII 등)을 로그로 남기지 않는다
                 Log.d(TAG, "<-- " + response.code());
                 try {
                     JSONObject json = new JSONObject(text);
-                    if (response.isSuccessful()) {  // 상태코드 200번대
+                    if (response.isSuccessful()) {
                         mainHandler.post(() -> callback.onSuccess(json));
-                    } else {    // 400번대 등
+                    } else {
                         String message = json.optString("message", "요청에 실패했습니다");
                         mainHandler.post(() -> callback.onFailure(message));
                     }
@@ -119,7 +112,6 @@ public class ApiClient {
         send(new Request.Builder().url(BASE_URL + path).delete(), callback);
     }
 
-    // 9단계: 파일 올리기 (multipart/form-data)
     public static void upload(String path, byte[] data, String fileName, String mimeType, ApiCallback callback) {
         MediaType type = MediaType.parse(mimeType != null ? mimeType : "application/octet-stream");
         MultipartBody body = new MultipartBody.Builder()
@@ -129,7 +121,6 @@ public class ApiClient {
         send(new Request.Builder().url(BASE_URL + path).post(body), callback);
     }
 
-    // 9단계: 파일(바이트) 받기
     public interface BytesCallback {
         void onSuccess(byte[] data);
         void onFailure(String message);

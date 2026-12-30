@@ -69,7 +69,6 @@ public class GiftActivity extends AppCompatActivity {
         });
     }
 
-    // 입력값 확인 후 확인 창 띄우기
     private void checkAndConfirm() {
         String to = inputReceiver.getText().toString().trim();
         String amountText = inputAmount.getText().toString().trim();
@@ -92,7 +91,6 @@ public class GiftActivity extends AppCompatActivity {
             return;
         }
 
-        // [취약점 심기] 한도 검사를 앱에서만
         if (amount > MAX_AMOUNT) {
             Toast.makeText(this, R.string.msg_gift_limit, Toast.LENGTH_SHORT).show();
             return;
@@ -110,7 +108,6 @@ public class GiftActivity extends AppCompatActivity {
     private void sendGift(String to, int amount) {
         JSONObject body = new JSONObject();
         try {
-            // [시큐어] V10: 보내는 사람은 서버가 토큰으로 결정 (from 미전송)
             body.put("to", to);
             body.put("amount", amount);
             body.put("memo", inputMemo.getText().toString().trim());
@@ -124,9 +121,9 @@ public class GiftActivity extends AppCompatActivity {
         ApiClient.post("/api/points/send", body, new ApiClient.ApiCallback() {
             @Override
             public void onSuccess(JSONObject response) {
-                AnalyticsTracker.track(GiftActivity.this, "gift_send");   // 12단계
+                AnalyticsTracker.track(GiftActivity.this, "gift_send");
                 Toast.makeText(GiftActivity.this, response.optString("message"), Toast.LENGTH_SHORT).show();
-                finish();   // 내 정보로 돌아가면 onResume 에서 잔액·내역 새로고침
+                finish();
             }
 
             @Override

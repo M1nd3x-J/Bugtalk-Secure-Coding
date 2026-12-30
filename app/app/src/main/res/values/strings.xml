@@ -107,7 +107,6 @@
     <string name="recent_point_history">최근 포인트 내역</string>
     <string name="view_all">전체 보기</string>
 
-    <!--  이미지 첨부, 프로필 사진 -->
     <string name="change_image">이미지 변경</string>
     <string name="remove_image">첨부 삭제</string>
     <string name="msg_uploading">이미지를 올리는 중이에요</string>
@@ -126,15 +125,12 @@
 
     <string name="event">이벤트</string>
 
-    <!-- 포인트 선물 알림 -->
     <string name="notice_channel_gift">포인트 선물</string>
     <string name="notice_gift_title">포인트 선물이 도착했어요</string>
     <string name="notice_gift_text">%1$s님이 %2$dP를 보냈어요</string>
 
-    <!-- 글 캐시 -->
     <string name="msg_offline">서버에 연결할 수 없어서 저장된 글을 보여드려요</string>
 
-    <!-- 지문 로그인 -->
     <string name="bio_login">지문으로 로그인</string>
     <string name="bio_login_title">버그톡 로그인</string>
     <string name="bio_login_subtitle">지문으로 로그인해요</string>
@@ -147,7 +143,6 @@
     <string name="msg_bio_on">지문 로그인을 켰어요</string>
     <string name="msg_bio_off">지문 로그인을 껐어요</string>
 
-    <!-- 비밀번호 변경 -->
     <string name="label_current_password">현재 비밀번호</string>
     <string name="hint_current_password">지금 쓰는 비밀번호</string>
     <string name="label_new_password">새 비밀번호</string>
@@ -159,14 +154,12 @@
     <string name="msg_empty_password">모든 칸을 입력하세요</string>
     <string name="msg_password_changed">비밀번호를 바꿨어요. 다시 로그인해 주세요</string>
 
-    <!-- 12단계: 보안 점검 -->
     <string name="security_alert_title">보안 경고</string>
     <string name="msg_rooted">루팅된 기기에서는 버그톡을 사용할 수 없어요. 앱을 종료할게요.</string>
     <string name="msg_emulator">에뮬레이터에서는 버그톡을 사용할 수 없어요. 앱을 종료할게요.</string>
     <string name="msg_tampered">앱이 변조된 것 같아요. 공식 앱을 다시 설치해 주세요.</string>
     <string name="btn_exit">종료</string>
 
-    <!-- 12단계: 개발자 메뉴 -->
     <string name="dev_menu">개발자 메뉴</string>
     <string name="msg_dev_menu">개발자 메뉴가 열렸어요</string>
     <string name="dev_notice">개발 중 테스트를 위한 메뉴예요. 출시 버전에서는 보이지 않아야 해요.</string>
@@ -182,7 +175,6 @@
     <string name="dev_build">빌드</string>
     <string name="btn_ok">확인</string>
 
-    <!-- 12단계: 선물 한도 -->
     <string name="gift_limit_hint">한 번에 최대 10,000P까지 보낼 수 있어요</string>
     <string name="msg_gift_limit">한 번에 10,000P까지만 보낼 수 있어요</string>
 </resources>
